@@ -1,0 +1,553 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarlyLuna Studio — Elusive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Classic Literary & 1-Bit Studio Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Minimalist Line Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"EB Garamond"', '"Times New Roman"', 'Times', 'serif'],
+            display: ['"Cormorant Garamond"', '"EB Garamond"', '"Times New Roman"', 'serif'],
+            arabic: ['"Amiri"', '"Times New Roman"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            pixel: ['"Silkscreen"', 'monospace'],
+          },
+          colors: {
+            surface: 'var(--bg-primary)',
+            elevated: 'var(--bg-elevated)',
+            card: 'var(--bg-card)',
+            ink: 'var(--text-primary)',
+            inkMuted: 'var(--text-muted)',
+            hairline: 'var(--border-color)',
+            accent: 'var(--accent-bg)',
+            accentText: 'var(--accent-text)',
+          },
+          transitionTimingFunction: {
+            silk: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Default Obsidian Dark 1-Bit Palette */
+      --bg-primary: #0a0a0a;
+      --bg-elevated: #111113;
+      --bg-card: #161619;
+      --bg-glass: rgba(10, 10, 10, 0.9);
+      --text-primary: #f4f4f2;
+      --text-muted: #9a9891;
+      --border-color: rgba(244, 244, 242, 0.14);
+      --border-strong: rgba(244, 244, 242, 0.28);
+      --accent-bg: #f4f4f2;
+      --accent-text: #0a0a0a;
+      --subtle-fill: rgba(244, 244, 242, 0.05);
+      --subtle-hover: rgba(244, 244, 242, 0.11);
+      --ambient-glow: rgba(244, 244, 242, 0.045);
+    }
+
+    html.light-theme {
+      /* Inverted Gallery-Paper Light 1-Bit Palette */
+      --bg-primary: #f4f4f2;
+      --bg-elevated: #eae9e4;
+      --bg-card: #ffffff;
+      --bg-glass: rgba(244, 244, 242, 0.92);
+      --text-primary: #0a0a0a;
+      --text-muted: #56544e;
+      --border-color: rgba(10, 10, 10, 0.14);
+      --border-strong: rgba(10, 10, 10, 0.28);
+      --accent-bg: #0a0a0a;
+      --accent-text: #f4f4f2;
+      --subtle-fill: rgba(10, 10, 10, 0.045);
+      --subtle-hover: rgba(10, 10, 10, 0.09);
+      --ambient-glow: rgba(10, 10, 10, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'EB Garamond', 'Times New Roman', Times, serif;
+      overflow-x: hidden;
+      transition: background-color 0.55s var(--ease-silk), color 0.55s var(--ease-silk);
+    }
+
+    .theme-surface {
+      background-color: var(--bg-primary);
+      transition: background-color 0.55s var(--ease-silk), border-color 0.55s var(--ease-silk);
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      transition: background-color 0.55s var(--ease-silk), border-color 0.55s var(--ease-silk);
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      transition: background-color 0.55s var(--ease-silk), border-color 0.55s var(--ease-silk), transform 0.55s var(--ease-silk);
+    }
+
+    .theme-glass {
+      background-color: var(--bg-glass);
+      transition: background-color 0.55s var(--ease-silk), border-color 0.55s var(--ease-silk);
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+    }
+
+    .theme-border-strong {
+      border-color: var(--border-strong);
+    }
+
+    .theme-subtle {
+      background-color: var(--subtle-fill);
+    }
+
+    .theme-subtle-hover:hover {
+      background-color: var(--subtle-hover);
+    }
+
+    .theme-accent-btn {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      transition: transform 0.35s var(--ease-silk), opacity 0.35s var(--ease-silk), background-color 0.55s var(--ease-silk), color 0.55s var(--ease-silk);
+    }
+
+    .theme-accent-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Subtle Paper Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.025;
+      background-image: radial-gradient(currentColor 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+
+    /* GPU-Accelerated Smooth Transitions */
+    .silk-transition {
+      transition: transform 0.72s var(--ease-silk), opacity 0.65s var(--ease-silk), filter 0.65s var(--ease-silk);
+      will-change: transform, opacity;
+    }
+
+    .silk-fast {
+      transition: all 0.36s var(--ease-silk);
+    }
+
+    /* 3D Book Stage & Realism */
+    .book-stage {
+      perspective: 1550px;
+      transform-style: preserve-3d;
+    }
+
+    .book-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s var(--ease-silk), opacity 0.75s var(--ease-silk), filter 0.75s var(--ease-silk);
+      will-change: transform, opacity;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Active Center 3D Book */
+    .book-slot[data-pos="0"] {
+      z-index: 30;
+      opacity: 1;
+      filter: brightness(1);
+      transform: translate(-50%, -50%) translate3d(0, 0, 65px) rotateY(-15deg) rotateX(2deg) scale(1);
+      cursor: default;
+    }
+
+    .book-slot[data-pos="0"]:hover .book-3d-body {
+      transform: rotateY(7deg) translateY(-5px);
+    }
+
+    /* Right Peeking Book */
+    .book-slot[data-pos="1"] {
+      z-index: 20;
+      opacity: 0.6;
+      filter: brightness(0.76);
+      transform: translate(-50%, -50%) translate3d(64%, 4%, -95px) rotateY(-34deg) scale(0.8);
+    }
+
+    .book-slot[data-pos="1"]:hover {
+      opacity: 0.88;
+      filter: brightness(0.92);
+      transform: translate(-50%, -50%) translate3d(59%, 2%, -75px) rotateY(-28deg) scale(0.83);
+    }
+
+    /* Left Peeking Book */
+    .book-slot[data-pos="-1"] {
+      z-index: 20;
+      opacity: 0.6;
+      filter: brightness(0.76);
+      transform: translate(-50%, -50%) translate3d(-64%, 4%, -95px) rotateY(14deg) scale(0.8);
+    }
+
+    .book-slot[data-pos="-1"]:hover {
+      opacity: 0.88;
+      filter: brightness(0.92);
+      transform: translate(-50%, -50%) translate3d(-59%, 2%, -75px) rotateY(10deg) scale(0.83);
+    }
+
+    /* Far Back Book (4th Edition) */
+    .book-slot[data-pos="2"] {
+      z-index: 10;
+      opacity: 0.16;
+      filter: brightness(0.5);
+      transform: translate(-50%, -50%) translate3d(0%, 8%, -220px) rotateY(-12deg) scale(0.68);
+      pointer-events: none;
+    }
+
+    .book-3d-body {
+      position: relative;
+      width: 220px;
+      height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-silk), box-shadow 0.65s var(--ease-silk);
+      box-shadow:
+        -18px 26px 46px rgba(0, 0, 0, 0.55),
+        -4px 8px 18px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(128, 128, 128, 0.22);
+      border-radius: 3px 10px 10px 3px;
+    }
+
+    @media (min-width: 640px) {
+      .book-3d-body {
+        width: 265px;
+        height: 398px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .book-3d-body {
+        width: 295px;
+        height: 442px;
+      }
+    }
+
+    /* Book Front Cover */
+    .book-front {
+      position: absolute;
+      inset: 0;
+      background: #fbfaf7;
+      color: #0b0b0d;
+      border-radius: 2px 9px 9px 2px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      box-shadow:
+        inset 12px 0 18px -10px rgba(0, 0, 0, 0.22),
+        inset -2px 0 4px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Subtle Spine Crease & Lighting Sheen Over Cover */
+    .book-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.25) 0%,
+        rgba(255, 255, 255, 0.18) 4%,
+        rgba(0, 0, 0, 0.05) 7%,
+        transparent 16%,
+        rgba(255, 255, 255, 0.08) 92%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+    }
+
+    /* Book Spine (Left 3D Edge) */
+    .book-spine {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      left: -26px;
+      width: 26px;
+      background: linear-gradient(90deg, #16161a 0%, #2a2a30 45%, #e5e3dc 92%, #cfcdc4 100%);
+      transform-origin: right center;
+      transform: rotateY(-90deg);
+      border-radius: 3px 0 0 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Book Page Edges (Right 3D Thickness) */
+    .book-pages {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -18px;
+      width: 20px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f2f0e8 0px,
+        #f2f0e8 1.5px,
+        #d7d4c8 1.5px,
+        #d7d4c8 3px
+      );
+      transform-origin: left center;
+      transform: rotateY(90deg);
+      border-radius: 0 3px 3px 0;
+      box-shadow: inset 4px 0 8px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .elegant-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .elegant-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .elegant-scroll::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.35);
+      border-radius: 9999px;
+    }
+
+    .pixel-crisp {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s var(--ease-silk) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="grain-overlay"></div>
+
+  <!-- =====================================================================
+       TOP HEADER BAR
+       - Prominent 3-line Menu button on far left
+       - Clean Solid Crescent Moon (ZERO pixel stars) + LUNATICARL (carl & luna)
+       - Sound Toggle & Dark/Light Invert Toggle on the right
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 theme-glass backdrop-blur-md border-b theme-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+
+      <!-- Left Cluster: Prominent 3-Line Menu Trigger + Clean Crescent Moon Brand Logo -->
+      <div class="flex items-center gap-3.5 sm:gap-5">
+        <button
+          id="menuOpenBtn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="sfx-interact group h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl border theme-border-strong theme-subtle theme-subtle-hover flex items-center gap-2.5 shadow-sm silk-fast cursor-pointer"
+        >
+          <span class="w-5 h-4 flex flex-col justify-between" aria-hidden="true">
+            <span class="block h-[2px] w-5 bg-current rounded-full transition-transform duration-300 group-hover:translate-x-0.5"></span>
+            <span class="block h-[2px] w-3.5 bg-current rounded-full transition-all duration-300 group-hover:w-5"></span>
+            <span class="block h-[2px] w-5 bg-current rounded-full transition-transform duration-300 group-hover:-translate-x-0.5"></span>
+          </span>
+          <span class="hidden sm:inline font-pixel text-[10px] tracking-[0.2em] uppercase">Menu</span>
+        </button>
+
+        <!-- Clean Left-Aligned Studio Emblem (Solid Crescent Moon ONLY — Zero Small Pixel Stars) -->
+        <a href="#home" class="sfx-interact flex items-center gap-3 sm:gap-4 group focus:outline-none py-1">
+          <svg
+            class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-500 group-hover:scale-105"
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path d="M16 4h6v2h-4v2h-2v2h-2v3h-1v6h1v3h2v2h2v2h4v2h-6v-1h-4v-2h-2v-3H9v-8h1V9h2V6h4V4z"/>
+          </svg>
+          <div class="text-left">
+            <div class="font-pixel text-sm sm:text-lg tracking-[0.14em] leading-none">LUNATICARL</div>
+            <div class="font-pixel text-[10px] sm:text-xs tracking-[0.18em] text-inkMuted mt-1">(carl &amp; luna)</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Sound Toggle + Dark/Light Theme Toggle + Order CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Sound Effects Mute/Unmute Toggle -->
+        <button
+          id="soundToggleBtn"
+          type="button"
+          onclick="toggleSound()"
+          aria-label="Toggle Interface Sound Effects"
+          title="Toggle Hover & Click Sound"
+          class="sfx-interact w-10 h-10 sm:w-11 sm:h-11 rounded-xl border theme-border theme-subtle theme-subtle-hover flex items-center justify-center silk-fast"
+        >
+          <i id="soundIconOn" data-lucide="volume-2" class="w-4 h-4"></i>
+          <i id="soundIconOff" data-lucide="volume-x" class="w-4 h-4 hidden opacity-50"></i>
+        </button>
+
+        <!-- Dark / Light Theme Invert Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Switch Between Dark and Light Mode"
+          title="Invert Dark / Light Theme"
+          class="sfx-interact h-10 sm:h-11 px-3 sm:px-3.5 rounded-xl border theme-border theme-subtle theme-subtle-hover flex items-center gap-2 silk-fast"
+        >
+          <i id="themeIconSun" data-lucide="sun" class="w-4 h-4"></i>
+          <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 hidden"></i>
+          <span id="themeLabel" class="hidden md:inline font-pixel text-[10px] uppercase tracking-[0.16em]">Light</span>
+        </button>
+
+        <!-- Direct Order Button -->
+        <button
+          type="button"
+          onclick="openOrderModal()"
+          class="sfx-interact hidden sm:inline-flex items-center gap-2 h-11 px-5 rounded-xl theme-accent-btn font-medium text-xs tracking-[0.16em] uppercase shadow-sm"
+        >
+          <span>Order · 1,200 DA</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       LEFT-SIDE SLIDE-OUT DRAWER NAVIGATION
+  ====================================================================== -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500"></div>
+
+  <aside
+    id="navDrawer"
+    aria-label="Primary Sidebar Navigation"
+    class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] theme-elevated border-r theme-border transform -translate-x-full silk-transition flex flex-col justify-between p-7 sm:p-9 shadow-2xl"
+  >
+    <div>
+      <!-- Drawer Top Header -->
+      <div class="flex items-center justify-between pb-6 border-b theme-border">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="currentColor" shape-rendering="crispEdges">
+            <path d="M16 4h6v2h-4v2h-2v2h-2v3h-1v6h1v3h2v2h2v2h4v2h-6v-1h-4v-2h-2v-3H9v-8h1V9h2V6h4V4z"/>
+          </svg>
+          <span class="font-pixel text-xs tracking-[0.16em]">CARLYLUNA</span>
+        </div>
+        <button id="menuCloseBtn" type="button" aria-label="Close Menu" class="sfx-interact p-2 rounded-xl theme-subtle-hover silk-fast">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="mt-8 flex flex-col space-y-2">
+        <a href="#home" onclick="closeDrawer()" class="sfx-interact group flex items-center justify-between px-4 py-3.5 rounded-xl theme-subtle-hover text-xl font-display tracking-wide silk-fast">
+          <span>Home</span>
+          <span class="text-xs font-pixel text-inkMuted">01</span>
+        </a>
+
+        <a href="#books-section" onclick="closeDrawer()" class="sfx-interact group flex items-center justify-between px-4 py-3.5 rounded-xl theme-subtle-hover text-xl font-display tracking-wide silk-fast">
+          <span>Books</span>
+          <span class="text-xs font-pixel text-inkMuted">02</span>
+        </a>
+
+        <a href="#upcoming-projects" onclick="closeDrawer()" class="sfx-interact group flex items-center justify-between px-4 py-3.5 rounded-xl theme-subtle-hover text-xl font-display tracking-wide silk-fast">
+          <span>Upcoming Projects</span>
+          <span class="text-xs font-pixel text-inkMuted">03</span>
+        </a>
+
+        <!-- Direct SoundCloud Music Link -->
+        <a
+          href="https://on.soundcloud.com/4k7qWKoI5C8QjNfoY4"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeDrawer()"
+          class="sfx-interact group flex items-center justify-between px-4 py-3.5 rounded-xl theme-subtle-hover text-xl font-display tracking-wide silk-fast"
+        >
+          <span class="flex items-center gap-2.5">
+            Music
+            <span class="text-[10px] font-pixel uppercase px-2 py-0.5 rounded-full border theme-border text-inkMuted">SoundCloud</span>
+          </span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-inkMuted group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+        </a>
+
+        <a href="#about-us" onclick="closeDrawer()" class="sfx-interact group flex items-center justify-between px-4 py-3.5 rounded-xl theme-subtle-hover text-xl font-display tracking-wide silk-fast">
+          <span>About Us</span>
+          <span class="text-xs font-pixel text-inkMuted">05</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Clean Drawer Footer -->
+    <div class="pt-6 border-t theme-border space-y-3">
+      <p class="text-xs text-inkMuted italic leading-relaxed">
+        “May Elusive find those who have likewise wandered without a name.”
+      </p>
+      <div class="text-xs text-inkMuted">
+        © 2026 CarlyLuna Studio
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+  ====================================================================== -->
+  <main class="pt-24 sm:pt-28">
+
+    <!-- ===================================================================
+         HERO: 3D SIDE-SWEEPING BOOK CAROUSEL & SYNCHRONIZED SINGLE-TITLE PANEL
+    ==================================================================== -->
+    <section id="home" class="relative min-h-[calc(100vh-6rem)] flex items-center py-10 sm:py-16 lg:py-20 overflow-hidden">
+      <!-- Subtle Ambient Radial Halo behind active book -->
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[560px] h-[360px] sm:h-[560px] rounded-full blur-3xl"
+        style="background: var(--ambient-glow);"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+        <!-- LEFT COLUMN: 3D Book Carousel with Peeking Neighbors -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div
+            id="bookCarouselStage"
+   
